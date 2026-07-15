@@ -20,7 +20,7 @@ function Navbar() {
         />
       </div>
 
-      <div className="hidden md:flex w-[900px] bg-navy rounded-full px-8 py-4 items-center justify-center gap-8 shadow-md absolute left-1/2 -translate-x-1/2">
+      <div className="hidden md:flex w-full max-w-[900px] bg-navy rounded-full px-4 md:px-8 py-4 items-center justify-center gap-6 shadow-md absolute left-1/2 -translate-x-1/2">
         <a href="#home" className="text-cream text-sm font-medium relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-cream transition-all">Home</a>
         <a href="#about" className="text-cream/70 hover:text-cream text-sm font-medium transition-colors">About Us</a>
         <a href="#features" className="text-cream/70 hover:text-cream text-sm font-medium transition-colors">Features</a>

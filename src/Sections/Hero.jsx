@@ -28,7 +28,7 @@ function Hero() {
         <div className="relative w-[280px] sm:w-[290px] md:w-[290px] lg:w-[320px] aspect-[9/18] bg-navy rounded-[40px] p-3 shadow-2xl border-4 border-dark/10 transition-transform duration-500 hover:rotate-1">
           
           <div className="w-full h-full rounded-[32px] overflow-hidden bg-cover bg-center relative" 
-               style={{ backgroundImage: `url(${phone})` }}>
+              style={{ backgroundImage: `url(${phone})` }}>
             
             <div className="absolute bottom-4 left-4 right-4 bg-cream p-4 rounded-2xl shadow-lg flex flex-col gap-3">
               <div className="flex items-center justify-between">
