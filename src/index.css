@@ -6,3 +6,27 @@
   --color-blue: #273469;
   --color-navy: #1E2749;
 }
+@custom-variant dark (&:where(.dark, .dark *));
+@layer components {
+
+  .section {
+    @apply bg-cream dark:bg-dark transition-colors duration-300;
+  }
+
+  .title {
+    @apply text-navy dark:text-cream;
+  }
+
+  .paragraph {
+    @apply text-gray-600 dark:text-gray-300;
+  }
+
+  .card {
+    @apply bg-white dark:bg-blue rounded-3xl transition-colors duration-300;
+  }
+
+  .border-card {
+    @apply border border-gray-200 dark:border-blue;
+  }
+
+}

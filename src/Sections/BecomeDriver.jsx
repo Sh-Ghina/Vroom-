@@ -1,5 +1,6 @@
 import { benefits } from "../Data/BenefitData";
 import driver from "../assets/Image (2).png";
+import Button from "../components/Button";
 
 const BecomeDriver = () => {
   return (
@@ -49,21 +50,9 @@ const BecomeDriver = () => {
             })}
           </div>
 
-          <button
-            className="
-            mt-10
-            rounded-xl
-            bg-[#11193d]
-            px-8
-            py-4
-            font-semibold
-            text-white
-            transition
-            hover:bg-indigo-700
-            "
-          >
+        <Button className="mt-5 px-2">
             Start Your Application
-          </button>
+        </Button>
         </div>
 
         {/* Right */}
