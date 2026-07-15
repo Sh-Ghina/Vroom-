@@ -1,4 +1,4 @@
-import VisionCard from "../components/VersionCard";
+import VisionCard from "../components/VisionCard";
 import { visionData } from "../Data/data";
 
 const VisionSection = () => {
