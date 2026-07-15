@@ -5,18 +5,18 @@ const Button = ({ children, type = "button", onClick, className = "",}) => {
       onClick={onClick}
       className={`
         bg-navy
-        dark:bg-lilac/90
-        hover:bg-blue
-        dark:hover:bg-lilac/70 
         text-cream
+        hover:bg-blue
+        dark:bg-lilac
         dark:text-navy
+        dark:hover:bg-lilac/80
+        transition-all
+        duration-300
         font-semibold
         px-8
         py-4
         rounded-xl
         shadow-lg
-        transition-all
-        duration-300
         active:scale-95
         ${className}
       `}
