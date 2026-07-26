@@ -1,8 +1,12 @@
 import { benefits } from "../Data/BenefitData";
+import { useState } from "react";
 import driver from "../assets/Image (2).png";
 import Button from "../components/Button";
+import DriverApplicationModal from '../components/DriverApplicationsModal';
 
 const BecomeDriver = () => {
+  const [open, setOpen] = useState(false);
+
   return (
     <section className="bg-[#f8f8fc] py-24">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-16 px-6 lg:flex-row">
@@ -50,9 +54,17 @@ const BecomeDriver = () => {
             })}
           </div>
 
-        <Button className="mt-5 px-2">
-            Start Your Application
-        </Button>
+        <Button
+        className="mt-5 px-2"
+        onClick={() => setOpen(true)}
+      >
+        Start Your Application
+      </Button>
+
+      <DriverApplicationModal
+        open={open}
+        onClose={() => setOpen(false)}
+      />
         </div>
 
         {/* Right */}
