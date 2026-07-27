@@ -30,3 +30,107 @@
   }
 
 }
+ /* ==========================================
+   Tuning react-datepicker with exact hex colors
+   ========================================== */
+
+/* الحاوية الرئيسية */
+.react-datepicker {
+  font-family: inherit !important;
+  background-color: #FAFAFF !important;
+  border: 1px solid #E4D9FF !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 10px 25px -5px rgba(30, 39, 73, 0.15) !important;
+  overflow: hidden !important;
+}
+
+/* الرأس */
+.react-datepicker__header {
+  background-color: #E4D9FF !important;
+  border-bottom: none !important;
+  padding: 0 !important;
+}
+
+/* أسماء أيام الأسبوع */
+.react-datepicker__day-names {
+  background-color: #E4D9FF !important;
+  padding-bottom: 6px !important;
+  margin-bottom: 0 !important;
+}
+
+.react-datepicker__day-name {
+  color: #273469 !important;
+  font-weight: 700 !important;
+}
+
+/* شبكة الأيام */
+.react-datepicker__month {
+  margin: 10px !important;
+}
+
+.react-datepicker__day {
+  color: #30343F !important;
+  border-radius: 0.5rem !important;
+  font-weight: 500 !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: #E4D9FF !important;
+  color: #1E2749 !important;
+}
+
+/* اليوم المختار */
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background-color: #1E2749 !important;
+  color: #FAFAFF !important;
+  font-weight: bold !important;
+}
+
+/* اليوم الحالي */
+.react-datepicker__day--today {
+  border: 1px solid #273469 !important;
+  color: #273469 !important;
+}
+
+/* إخفاء سهم التقويم العلوي العشوائي */
+.react-datepicker__triangle {
+  display: none !important;
+}
+/* =========================================================
+   تنسيق حقول الاختيار القائمة المنسدلة (Custom Select & Options)
+   ========================================================= */
+
+select.custom-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 1.5rem !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%231E2749' viewBox='0 0 16 16'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.4rem center !important;
+}
+
+/* تنسيق خيارات القائمة المنسدلة */
+select.custom-select option {
+  background-color: #FAFAFF !important;
+  color: #1E2749 !important;
+  padding: 8px !important;
+  font-weight: 600;
+}
+
+select.custom-select option:hover,
+select.custom-select option:focus,
+select.custom-select option:active,
+select.custom-select option:checked {
+  background-color: #E4D9FF !important;
+  color: #1E2749 !important;
+}
+/* إخفاء شريط السكرول مع الحفاظ على إمكانية التمرير */
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* لمتصفحات Chrome, Safari, Edge */
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* لمتصفح IE and Edge */
+  scrollbar-width: none;  /* لمتصفح Firefox */
+}

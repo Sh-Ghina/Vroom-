@@ -9,9 +9,9 @@ export default function DriverApplicationModal({ open, onClose }) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
 
-      <div className="w-[900px] rounded-3xl bg-white shadow-2xl">
+  <div className="flex h-[90vh] w-[900px] flex-col overflow-hidden rounded-3xl bg-white">
 
         {step === 1 && (
           <StepOne

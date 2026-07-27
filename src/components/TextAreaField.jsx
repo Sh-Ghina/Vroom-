@@ -12,7 +12,7 @@ export default function TextAreaField({
       </label>
 
       <textarea
-        rows={5}
+        rows={1}
         value={value}
         onChange={onChange}
         placeholder={placeholder}

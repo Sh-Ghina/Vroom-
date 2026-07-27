@@ -1,9 +1,27 @@
 import ProgressBar from "./ProgressBar";
+import InputField from "./InputField";
+import SelectField from "./SelectField";
+import TextAreaField from "./TextAreaField";
+import Button from "./Button";
+import { vehicleColors } from "../Data/VehicleData";
+import { useState , useRef} from "react";
 
 export default function StepTwo({ next, back }) {
-  return (
-    <div className="p-10">
+  const [vehicleColor, setVehicleColor] = useState("");
 
+  const contentRef = useRef(null);
+
+  // دالة لتحريك السكرول عند الضغط على الأسهم
+  const scroll = (direction) => {
+    if (contentRef.current) {
+      const scrollAmount = direction === "down" ? 180 : -180;
+      contentRef.current.scrollBy({ top: scrollAmount, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <div className="flex h-[90vh] flex-col p-10">
+      <div className="shrink-0">
       <p className="text-xs font-semibold uppercase tracking-[3px] text-blue">
         Driver Onboarding
       </p>
@@ -13,113 +31,87 @@ export default function StepTwo({ next, back }) {
       </h2>
 
       <ProgressBar step={2} />
-
-      <div className="mt-10 grid grid-cols-2 gap-7">
+    </div>
+      <div 
+      ref={contentRef}
+      className="mt-6 flex-1 overflow-y-auto no-scrollbar pr-2 relative transition-all"
+      >  
+      <div className="mt-2 grid grid-cols-2 gap-7">
 
         <div>
-          <label className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-dark">
-            National ID
-          </label>
-
-          <input
+        <InputField
+            label="National ID"
             placeholder="ID-00000000"
-            className="h-14 w-full rounded-2xl border border-lilac bg-cream px-5"
-          />
+        />
         </div>
 
         <div>
-          <label className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-dark">
-            Plate Number
-          </label>
-
-          <input
-            placeholder="ABC-1234"
-            className="h-14 w-full rounded-2xl border border-lilac bg-cream px-5"
-          />
+          <InputField label="Plate Number" placeholder="ABC-1234" />
         </div>
 
         <div>
-          <label className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-dark">
-            Manufacture Year
-          </label>
-
-          <input
-            type="number"
-            placeholder="2023"
-            className="h-14 w-full rounded-2xl border border-lilac bg-cream px-5"
-          />
+          <InputField label="Manufacture Year" placeholder="2023" />
         </div>
 
         <div>
-          <label className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-dark">
-            Vehicle Color
-          </label>
-
-          <select className="h-14 w-full rounded-2xl border border-lilac bg-cream px-5">
-
-            <option>Select Color</option>
-
-            <option>White</option>
-            <option>Black</option>
-            <option>Silver</option>
-            <option>Blue</option>
-
-          </select>
+         <SelectField
+          label="Vehicle Color"
+          value={vehicleColor}
+          onChange={(option) => setVehicleColor(option.value)}
+          options={vehicleColors}
+          placeholder="Select Color"
+        />
         </div>
 
         <div>
-          <label className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-dark">
-            Seats Number
-          </label>
-
-          <input
-            placeholder="4"
-            className="h-14 w-full rounded-2xl border border-lilac bg-cream px-5"
-          />
+          <InputField label="Seats Number" placeholder="4" />
         </div>
 
         <div>
-          <label className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-dark">
-            Distinctive Signs
-          </label>
-
-          <input
-            placeholder="Tinted Glass..."
-            className="h-14 w-full rounded-2xl border border-lilac bg-cream px-5"
-          />
+          <InputField label="Distinctive Signs" placeholder="Tinted Glass..." />
         </div>
-
+        
       </div>
 
       <div className="mt-8">
-
-        <label className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-dark">
-          Driver Notes
-        </label>
-
-        <textarea
-          rows={4}
-          placeholder="Any additional information..."
-          className="w-full rounded-2xl border border-lilac bg-cream p-5"
+        <TextAreaField
+            label="Driver Notes"
+            placeholder="Any additional information..."
         />
 
       </div>
+    </div>
+    
+      <div className="mt-4 flex justify-between">
 
-      <div className="mt-10 flex justify-between">
-
-        <button
-          onClick={back}
-          className="rounded-2xl px-6 py-3 text-dark"
-        >
+        <Button onClick={back} 
+        className="bg-cream text-navy dark:bg-transparent dark:text-cream hover:bg-cream dark:hover:bg-lilac/80">
           ← Back
-        </button>
-
+        </Button>
+        <div className="flex items-center gap-2 shrink-0">
         <button
+            type="button"
+            onClick={() => scroll("up")}
+            className="p-2 rounded-full bg-lilac/60 hover:bg-lilac text-navy transition-all shadow-sm active:scale-90"
+            title="Scroll Up"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => scroll("down")}
+            className="p-2 rounded-full bg-lilac/60 hover:bg-lilac text-navy transition-all shadow-sm animate-bounce active:scale-90"
+            title="Scroll Down"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+      </div>
+        <Button
           onClick={next}
-          className="rounded-2xl bg-navy px-10 py-3 text-white shadow-lg"
+          className=" bg-navy px-8 py-3 "
         >
           Next Step →
-        </button>
+        </Button>
 
       </div>
 
