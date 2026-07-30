@@ -5,6 +5,8 @@ import TextAreaField from "./TextAreaField";
 import Button from "./Button";
 import { vehicleColors } from "../Data/VehicleData";
 import { useState , useRef} from "react";
+// import InfoBox from "../common/Info";
+// import CustomDatePicker from "../common/CustomDatePicker";
 
 export default function StepTwo({ next, back }) {
   const [vehicleColor, setVehicleColor] = useState("");
@@ -37,13 +39,6 @@ export default function StepTwo({ next, back }) {
       className="mt-6 flex-1 overflow-y-auto no-scrollbar pr-2 relative transition-all"
       >  
       <div className="mt-2 grid grid-cols-2 gap-7">
-
-        <div>
-        <InputField
-            label="National ID"
-            placeholder="ID-00000000"
-        />
-        </div>
 
         <div>
           <InputField label="Plate Number" placeholder="ABC-1234" />

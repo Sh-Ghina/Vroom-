@@ -1,152 +1,215 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import ProgressBar from "./ProgressBar";
 import InputField from "./InputField";
 import Button from "./Button";
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
-import { Info } from "lucide-react"
-export default function StepOne({ next, cancel }) {
-  const [startDate, setStartDate] = useState(null);
-  return (
-    <div className="p-10">
+import CustomDatePicker from "../common/CustomDatePicker";
+import InfoBox from "../common/Info";
+import { saveStepOne } from "../Service/driverService";
+import { getBackendError } from "../helper/errorHandler";
 
-    <p className="text-xs font-semibold uppercase tracking-[3px] text-blue">
-      Driver Onboarding
-    </p>
+export default function StepOne({
+  next,
+  cancel,
+  applicationId,
+  setApplicationId,
+  formData,
+  setFormData,
+}) {
+  // 2. حالات التحميل والخطأ
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-    <h2 className="mt-1 text-[34px] font-bold text-navy">
-      Identity Verification
-    </h2>
-    <ProgressBar step={1} />
+  const contentRef = useRef(null);
 
-    <div className="mt-10 flex items-start gap-3 rounded-2xl bg-lilac/40 p-5">
-    <Info size={20} className="mt-0.5 text-blue" />
+  const scroll = (direction) => {
+    if (contentRef.current) {
+      const scrollAmount = direction === "down" ? 180 : -180;
+      contentRef.current.scrollBy({ top: scrollAmount, behavior: "smooth" });
+    }
+  };
 
-    <p className="text-[15px] leading-7 text-blue">
-        Please provide your legal name exactly as it appears on your
-        government-issued driver's license.
-    </p>
-    </div>
-      <div className="mt-10 grid grid-cols-2 gap-6">
-        <InputField
-          label="First Name"
-          placeholder="Enter first name"
-        />
-        <InputField
-          label="Last Name"
-          placeholder="Enter last name"
-        />
-       <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-navy dark:text-cream">
-            Date of Birth
-          </label>
-          <DatePicker
-  selected={startDate}
-  onChange={(date) => setStartDate(date)}
-  dateFormat="yyyy/MM/dd"
-  placeholderText="YYYY/MM/DD"
-  maxDate={new Date()}
-  className="w-full rounded-xl border border-[#E4D9FF] bg-[#FAFAFF] p-3 text-[#1E2749] shadow-sm outline-none transition-all focus:border-[#273469] focus:ring-2 focus:ring-[#273469]/20"
-  
-  // بناء رأس مخصص وعصري للتقويم
-  renderCustomHeader={({
-  date,
-  changeYear,
-  changeMonth,
-  decreaseMonth,
-  increaseMonth,
-  prevMonthButtonDisabled,
-  nextMonthButtonDisabled,
-}) => {
-  const years = Array.from(
-    { length: new Date().getFullYear() - 1950 + 1 },
-    (_, i) => 1950 + i
-  );
-  
-  const months = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
-  ];
+  // 3. دالة إرسال النموذج بعد فصل كود الـ API
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setLoading(true);
+    setErrorMessage("");
+
+    try {
+      const response = await saveStepOne(formData, applicationId);
+
+      console.log(response);
+
+      const id = response.data.id;
+
+      if (id && setApplicationId) {
+        setApplicationId(id);
+      }
+
+      next(id);
+    } catch (error) {
+      setErrorMessage(getBackendError(error));
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <div className="flex items-center justify-between px-3 py-2 bg-[#E4D9FF] rounded-t-xl">
-      <button
-        type="button"
-        onClick={decreaseMonth}
-        disabled={prevMonthButtonDisabled}
-        className="text-[#1E2749] hover:bg-[#273469]/10 px-2 py-0.5 rounded-lg transition-all font-bold text-lg disabled:opacity-30"
-      >
-        ‹
-      </button>
+    <div className="flex h-[90vh] flex-col p-10">
+      {/* Header */}
+      <div className="shrink-0">
+        <p className="text-xs font-semibold uppercase tracking-[3px] text-blue">
+          Driver Onboarding
+        </p>
 
-      <div className="flex gap-2">
-        {/* قائمة الشهور */}
-        <select
-          value={months[date.getMonth()]}
-          onChange={({ target: { value } }) => changeMonth(months.indexOf(value))}
-          className="custom-select bg-[#FAFAFF] text-[#1E2749] text-xs font-bold rounded-lg px-2 py-1 border border-[#273469]/20 outline-none cursor-pointer shadow-sm hover:border-[#273469]"
-        >
-          {months.map((option) => (
-            <option 
-              key={option} 
-              value={option}
-              className="bg-[#FAFAFF] text-[#1E2749] py-1 font-semibold"
-            >
-              {option}
-            </option>
-          ))}
-        </select>
+        <h2 className="mt-1 text-[34px] font-bold text-navy dark:text-cream">
+          Identity Verification
+        </h2>
 
-        {/* قائمة السنوات */}
-        <select
-          value={date.getFullYear()}
-          onChange={({ target: { value } }) => changeYear(Number(value))}
-          className="custom-select bg-[#FAFAFF] text-[#1E2749] text-xs font-bold rounded-lg px-2 py-1 border border-[#273469]/20 outline-none cursor-pointer shadow-sm hover:border-[#273469]"
-        >
-          {years.map((option) => (
-            <option 
-              key={option} 
-              value={option}
-              className="bg-[#FAFAFF] text-[#1E2749] py-1 font-semibold"
-            >
-              {option}
-            </option>
-          ))}
-        </select>
+        <ProgressBar step={1} />
       </div>
 
-      <button
-        type="button"
-        onClick={increaseMonth}
-        disabled={nextMonthButtonDisabled}
-        className="text-[#1E2749] hover:bg-[#273469]/10 px-2 py-0.5 rounded-lg transition-all font-bold text-lg disabled:opacity-30"
+      {/* المحتوى الرئيسي */}
+      <form
+        ref={contentRef}
+        className="mt-4 flex-1 overflow-y-auto no-scrollbar pr-2"
+        onSubmit={handleSubmit}
       >
-        ›
-      </button>
-    </div>
-  );
-}}
-/>
+        <InfoBox text="Please provide your legal name exactly as it appears on your government-issued driver's license." />
+
+        {errorMessage && (
+          <div className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-600 border border-red-200 dark:bg-red-900/20 dark:text-red-400">
+            {errorMessage}
+          </div>
+        )}
+
+        <div className="mt-8 grid grid-cols-2 gap-6">
+          <InputField
+            label="First Name"
+            placeholder="Enter first name"
+            value={formData.firstName}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                firstName: e.target.value,
+              })
+            }
+            required
+          />
+          <InputField
+            label="Last Name"
+            placeholder="Enter last name"
+            value={formData.lastName}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                lastName: e.target.value,
+              })
+            }
+            required
+          />
+
+          <CustomDatePicker
+            label="Date of Birth"
+            selectedDate={formData.dob}
+            onChange={(date) =>
+              setFormData({
+                ...formData,
+                dob: date,
+              })
+            }
+          />
+
+          <InputField
+            label="Phone Number"
+            placeholder="Enter phone number"
+            value={formData.phone}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                phone: e.target.value,
+              })
+            }
+            required
+          />
         </div>
-        <InputField
-        label="Phone Number"
-        placeholder="Enter phone number"
-        />
-      </div>
-      <div className="mt-10 flex justify-between">
 
-        <Button 
-        onClick={cancel}
-        className="bg-cream text-navy dark:bg-transparent dark:text-cream hover:bg-cream dark:hover:bg-lilac/80">
+        <div className="mt-6">
+          <InputField
+            label="National ID"
+            placeholder="ID-00000000"
+            value={formData.nationalId}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                nationalId: e.target.value,
+              })
+            }
+            required
+          />
+        </div>
+      </form>
+
+      {/* Footer */}
+      <div className="mt-4 flex justify-between shrink-0">
+        <Button
+          onClick={cancel}
+          type="button"
+          className="bg-cream text-navy dark:bg-transparent dark:text-cream hover:bg-cream dark:hover:bg-lilac/80"
+        >
           Cancel
         </Button>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => scroll("up")}
+            className="flex w-9 h-9 items-center justify-center rounded-full bg-lilac/60 hover:bg-lilac text-navy transition-all shadow-sm active:scale-90"
+            title="Scroll Up"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m18 15-6-6-6 6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => scroll("down")}
+            className="flex w-9 h-9 items-center justify-center rounded-full bg-lilac/60 hover:bg-lilac text-navy transition-all shadow-sm animate-bounce active:scale-90"
+            title="Scroll Down"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+
         <Button
-          onClick={next}
-          className="rounded-xl bg-navy px-8 py-3 text-white"
+          onClick={handleSubmit}
+          disabled={loading}
+          className="bg-navy px-8 py-3 text-white hover:bg-navy/90 disabled:opacity-50"
         >
-        Next Step →
+          {loading ? "Saving..." : "Next Step →"}
         </Button>
-          
       </div>
     </div>
   );
