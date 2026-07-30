@@ -7,13 +7,27 @@ export default function DriverApplicationModal({ open, onClose }) {
   const [step, setStep] = useState(1);
   const [applicationId, setApplicationId] = useState(null);
 
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    phone: "",
-    dob: null,
-    nationalId: "",
-  });
+  const [stepOneData, setStepOneData] = useState({
+  firstName: "",
+  lastName: "",
+  phone: "",
+  dob: null,
+  nationalId: "",
+});
+
+const [stepTwoData, setStepTwoData] = useState({
+  car_brand: "",
+  car_model: "",
+  custom_brand_name: "",
+  custom_model_name: "",
+  plate_number: "",
+  manufacture_year: "",
+  color: "WHITE",
+  custom_color_name: "",
+  seats_num: 4,
+  distinctive_signs: "",
+  driver_notes: "",
+});
 
   if (!open) return null;
 
@@ -24,15 +38,21 @@ export default function DriverApplicationModal({ open, onClose }) {
           <StepOne
             next={() => setStep(2)}
             cancel={onClose}
-            formData={formData}
-            setFormData={setFormData}
+            formData={stepOneData}
+            setFormData={setStepOneData}
             applicationId={applicationId}
             setApplicationId={setApplicationId}
           />
         )}
 
         {step === 2 && (
-          <StepTwo next={() => setStep(3)} back={() => setStep(1)} />
+          <StepTwo
+            next={() => setStep(3)}
+            back={() => setStep(1)}
+            applicationId={applicationId}
+            formData={stepTwoData}
+            setFormData={setStepTwoData}
+          />
         )}
 
         {step === 3 && (

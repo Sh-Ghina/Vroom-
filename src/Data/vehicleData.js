@@ -1,9 +1,15 @@
-export const vehicleColors = [
-  { value: "", label: "Select Color" },
-  { value: "white", label: "White" },
-  { value: "black", label: "Black" },
-  { value: "silver", label: "Silver" },
-  { value: "gray", label: "Gray" },
-  { value: "blue", label: "Blue" },
-  { value: "red", label: "Red" },
+const VEHICLE_COLORS = [
+  { label: "White", value: "WHITE" },
+  { label: "Black", value: "BLACK" },
+  { label: "Silver", value: "SILVER" },
+  { label: "Gray", value: "GRAY" },
+  { label: "Red", value: "RED" },
+  { label: "Blue", value: "BLUE" },
+  { label: "Beige", value: "BEIGE" },
+  { label: "Brown", value: "BROWN" },
+  { label: "Green", value: "GREEN" },
+  { label: "Gold", value: "GOLD" },
+  { label: "Orange", value: "ORANGE" },
+  { label: "Yellow", value: "YELLOW" },
+  { label: "Others", value: "OTHERS" },
 ];
