@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
-import ProgressBar from "./ProgressBar";
-import InputField from "./InputField";
-import Button from "./Button";
+import ProgressBar from "../components/ProgressBar";
+import InputField from "../components/InputField";
+import Button from "../components/Button";
 import CustomDatePicker from "../common/CustomDatePicker";
 import InfoBox from "../common/Info";
 import { saveStepOne } from "../Service/driverService";

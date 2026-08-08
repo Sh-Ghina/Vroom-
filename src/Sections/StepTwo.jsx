@@ -1,8 +1,8 @@
-import ProgressBar from "./ProgressBar";
-import InputField from "./InputField";
-import SelectField from "./SelectField";
-import TextAreaField from "./TextAreaField";
-import Button from "./Button";
+import ProgressBar from "../components/ProgressBar";
+import InputField from "../components/InputField";
+import SelectField from "../components/SelectField";
+import TextAreaField from "../components/TextAreaField";
+import Button from "../components/Button";
 import { useState, useRef, useEffect } from "react";
 import {
   getVehicleBrands,

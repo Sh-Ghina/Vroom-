@@ -19,9 +19,7 @@ export default function UploadCard({
   const [frontFile, setFrontFile] = useState(null);
   const [backFile, setBackFile] = useState(null);
 
-  // =========================
   // Restore files from parent
-  // =========================
   useEffect(() => {
     if (!value) {
       setSingleFile(null);
@@ -43,7 +41,6 @@ export default function UploadCard({
         return () => URL.revokeObjectURL(previewUrl);
       }
 
-      // If backend returns a URL/string
       if (typeof value === "string") {
         setSingleFile({
           file: null,
@@ -52,7 +49,6 @@ export default function UploadCard({
       }
     }
 
-    // Two sides upload
     if (twoSides) {
       if (value.front) {
         if (value.front instanceof File) {
@@ -92,9 +88,7 @@ export default function UploadCard({
     }
   }, [value, twoSides]);
 
-  // =========================
   // Select file
-  // =========================
   const handleFileChange = (e, side = "single") => {
     const file = e.target.files[0];
 
@@ -136,9 +130,7 @@ export default function UploadCard({
     }
   };
 
-  // =========================
   // Remove file
-  // =========================
   const removeFile = (e, side = "single") => {
     e.stopPropagation();
 
@@ -187,9 +179,7 @@ export default function UploadCard({
         </h3>
       )}
 
-      {/* =========================
-          TWO SIDES
-      ========================= */}
+      {/*  TWO SIDES */}
       {twoSides ? (
         <div className="grid grid-cols-2 gap-4">
 
@@ -233,7 +223,6 @@ export default function UploadCard({
             )}
           </div>
 
-          {/* BACK */}
           <input
             type="file"
             ref={backInputRef}
@@ -275,9 +264,7 @@ export default function UploadCard({
         </div>
       ) : (
 
-        /* =========================
-           SINGLE FILE
-        ========================= */
+        /* SINGLE FILE */
 
         <div>
           <input

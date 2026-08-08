@@ -1,6 +1,6 @@
-import ProgressBar from "./ProgressBar";
-import UploadCard from "./UploadCard";
-import Button from "./Button";
+import ProgressBar from "../components/ProgressBar";
+import UploadCard from "../components/UploadCard";
+import Button from "../components/Button";
 import CustomDatePicker from "../common/CustomDatePicker";
 import {
   FileText,

@@ -211,3 +211,22 @@ export const getStepFourReview = async (applicationId) => {
 console.log("STEP 4 API RESPONSE:", response.data);
   return response.data;
 };
+export const confirmDriverApplication = async (applicationId) => {
+  const response = await api.post(
+    `/drivers/applications/${applicationId}/confirm/`
+  );
+
+  console.log("CONFIRM APPLICATION RESPONSE:", response.data);
+
+  return response.data;
+};
+
+export const cancelDriverApplication = async (applicationId) => {
+  const response = await api.post(
+    `/drivers/applications/${applicationId}/cancel/`
+  );
+
+  console.log("CANCEL APPLICATION RESPONSE:", response.data);
+
+  return response.data;
+};

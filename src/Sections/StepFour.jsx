@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
-import { User, Car, FileText, CheckCircle2, XCircle, X } from "lucide-react";
-import ProgressBar from "./ProgressBar";
-import Button from "./Button";
-import { getStepFourReview } from "../Service/driverService";
+import { User, Car, FileText, X } from "lucide-react";
+import Button from "../components/Button";
+import {
+  getStepFourReview,
+  confirmDriverApplication,
+  cancelDriverApplication,
+} from "../Service/driverService";
 import { getBackendError } from "../helper/errorHandler";
+import { DocumentItem , InfoItem } from "../components/DocumentItem";
 
 const BASE_URL = "http://localhost:8000";
 
@@ -12,7 +16,58 @@ export default function StepFour({ applicationId, back, finish }) {
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [selectedImage, setSelectedImage] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+const [cancelling, setCancelling] = useState(false);
 
+const handleSubmit = async () => {
+  if (!applicationId) {
+    setErrorMessage("Application ID is missing.");
+    return;
+  }
+
+  try {
+    setSubmitting(true);
+    setErrorMessage("");
+
+    const response = await confirmDriverApplication(applicationId);
+
+    console.log("APPLICATION CONFIRMED:", response);
+
+    // نجاح الإرسال
+    finish();
+
+  } catch (err) {
+    console.error("Confirm Application Error:", err);
+
+    setErrorMessage(getBackendError(err));
+  } finally {
+    setSubmitting(false);
+  }
+};
+const handleCancel = async () => {
+  if (!applicationId) {
+    setErrorMessage("Application ID is missing.");
+    return;
+  }
+
+  try {
+    setCancelling(true);
+    setErrorMessage("");
+
+    const response = await cancelDriverApplication(applicationId);
+
+    console.log("APPLICATION CANCELLED:", response);
+
+    finish();
+
+  } catch (err) {
+    console.error("Cancel Application Error:", err);
+
+    setErrorMessage(getBackendError(err));
+  } finally {
+    setCancelling(false);
+  }
+};
   useEffect(() => {
     const fetchReview = async () => {
       try {
@@ -104,8 +159,6 @@ export default function StepFour({ applicationId, back, finish }) {
         <h2 className="mt-1 text-[32px] font-bold text-navy dark:text-cream">
           Review Your Application
         </h2>
-
-        <ProgressBar step={4} />
       </div>
 
       {/* Content */}
@@ -352,61 +405,29 @@ export default function StepFour({ applicationId, back, finish }) {
 
       {/* Footer */}
       <div className="flex shrink-0 items-center justify-between border-t border-lilac/30 pt-4">
-        <Button onClick={back} className="bg-cream px-6 py-2.5 text-navy">
-          ← Back
-        </Button>
-
-        <Button onClick={finish} className="bg-navy px-8 py-2.5">
-          Submit Application ✓
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-/* ================= COMPONENTS ================= */
-
-function InfoItem({ label, value }) {
-  return (
-    <div>
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-        {label}
-      </p>
-
-      <p className="mt-2 text-sm font-semibold text-navy dark:text-cream">
-        {value || "-"}
-      </p>
-    </div>
-  );
-}
-
-function DocumentItem({ title, document, uploaded, onClick }) {
-  return (
-    <div
-      onClick={uploaded ? onClick : undefined}
-      className={`flex items-center justify-between rounded-xl border border-lilac/50 bg-cream/50 p-4 transition-all dark:bg-navy/30 ${
-        uploaded ? "cursor-pointer hover:bg-lilac/30 hover:shadow-md" : ""
-      }`}
+        <Button
+      onClick={back}
+      disabled={submitting || cancelling}
+      className="bg-cream px-6 py-2.5 text-navy"
     >
-      <div className="flex items-center gap-3">
-        <div className="rounded-lg bg-lilac/30 p-2">
-          <FileText size={20} className="text-navy dark:text-cream" />
-        </div>
+      ← Back
+    </Button>
+        <Button
+          onClick={handleCancel}
+           disabled={submitting || cancelling}
+          className="bg-cream text-navy py-2.5 px-6 dark:bg-transparent dark:text-cream hover:bg-cream dark:hover:bg-lilac/80"
+        >
+      {cancelling ? "Cancelling..." : "Cancel Application"}
+        </Button>
 
-        <span className="font-medium text-navy dark:text-cream">{title}</span>
+        <Button onClick={handleSubmit} disabled={submitting || cancelling} className="bg-navy px-8 py-2.5">
+    {submitting ? "Submitting..." : "Submit Application ✓"}
+        </Button>
       </div>
-
-      {uploaded ? (
-        <span className="flex items-center gap-1 rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-600">
-          <CheckCircle2 size={15} />
-          UPLOADED
-        </span>
-      ) : (
-        <span className="flex items-center gap-1 rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-500">
-          <XCircle size={15} />
-          MISSING
-        </span>
-      )}
     </div>
   );
 }
+
+
+
+

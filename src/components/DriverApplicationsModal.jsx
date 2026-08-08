@@ -1,22 +1,18 @@
 import { useState } from "react";
-import StepOne from "./StepOne";
-import StepTwo from "./StepTwo";
-import StepThree from "./StepThree";
-import StepFour from "./StepFour";
+import StepOne from "../Sections/StepOne";
+import StepTwo from "../Sections/StepTwo";
+import StepThree from "../Sections/StepThree";
+import StepFour from "../Sections/StepFour";
 
-export default function DriverApplicationModal({ open, onClose }) {
-  const [step, setStep] = useState(1);
-  const [applicationId, setApplicationId] = useState(null);
-
-  const [stepOneData, setStepOneData] = useState({
+const initialStepOneData = {
   firstName: "",
   lastName: "",
   phone: "",
   dob: null,
   nationalId: "",
-});
+};
 
-const [stepTwoData, setStepTwoData] = useState({
+const initialStepTwoData = {
   car_brand: "",
   car_model: "",
   custom_brand_name: "",
@@ -28,9 +24,9 @@ const [stepTwoData, setStepTwoData] = useState({
   seats_num: 4,
   distinctive_signs: "",
   driver_notes: "",
-});
+};
 
-const [stepThreeData, setStepThreeData] = useState({
+const initialStepThreeData = {
   licenseExpiry: null,
   registrationExpiry: null,
   insuranceExpiry: null,
@@ -52,8 +48,28 @@ const [stepThreeData, setStepThreeData] = useState({
   vehicleBack: null,
   vehicleSide: null,
   vehicleInterior: null,
-});
+};
 
+export default function DriverApplicationModal({ open, onClose }) {
+  const [step, setStep] = useState(1);
+  const [applicationId, setApplicationId] = useState(null);
+  const [stepOneData, setStepOneData] = useState(initialStepOneData);
+  const [stepTwoData, setStepTwoData] = useState(initialStepTwoData);
+  const [stepThreeData, setStepThreeData] = useState(initialStepThreeData);
+
+  const resetApplication = () => {
+    setStep(1);
+    setApplicationId(null);
+
+    setStepOneData(initialStepOneData);
+    setStepTwoData(initialStepTwoData);
+    setStepThreeData(initialStepThreeData);
+  };
+  
+  const handleClose = () => {
+    resetApplication();
+    onClose();
+  };
   if (!open) return null;
 
   return (
@@ -62,7 +78,7 @@ const [stepThreeData, setStepThreeData] = useState({
         {step === 1 && (
           <StepOne
             next={() => setStep(2)}
-            cancel={onClose}
+            cancel={handleClose}
             formData={stepOneData}
             setFormData={setStepOneData}
             applicationId={applicationId}
@@ -80,21 +96,21 @@ const [stepThreeData, setStepThreeData] = useState({
           />
         )}
         {step === 3 && (
-        <StepThree
-          back={() => setStep(2)}
-          finish={() => setStep(4)}
-          applicationId={applicationId}
-          formData={stepThreeData}
-          setFormData={setStepThreeData}
-        />
+          <StepThree
+            back={() => setStep(2)}
+            finish={() => setStep(4)}
+            applicationId={applicationId}
+            formData={stepThreeData}
+            setFormData={setStepThreeData}
+          />
         )}
         {step === 4 && (
           <StepFour
             applicationId={applicationId}
             back={() => setStep(3)}
             finish={() => {
+              resetApplication();
               onClose();
-              setStep(1);
             }}
           />
         )}
