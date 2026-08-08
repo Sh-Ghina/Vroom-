@@ -2,6 +2,7 @@ import { useState } from "react";
 import StepOne from "./StepOne";
 import StepTwo from "./StepTwo";
 import StepThree from "./StepThree";
+import StepFour from "./StepFour";
 
 export default function DriverApplicationModal({ open, onClose }) {
   const [step, setStep] = useState(1);
@@ -78,7 +79,7 @@ const [stepThreeData, setStepThreeData] = useState({
             setFormData={setStepTwoData}
           />
         )}
-
+        {step === 3 && (
         <StepThree
           back={() => setStep(2)}
           finish={() => setStep(4)}
@@ -86,6 +87,17 @@ const [stepThreeData, setStepThreeData] = useState({
           formData={stepThreeData}
           setFormData={setStepThreeData}
         />
+        )}
+        {step === 4 && (
+          <StepFour
+            applicationId={applicationId}
+            back={() => setStep(3)}
+            finish={() => {
+              onClose();
+              setStep(1);
+            }}
+          />
+        )}
       </div>
     </div>
   );

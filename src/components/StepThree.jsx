@@ -87,6 +87,7 @@ const [errorMessage, setErrorMessage] = useState("");
             description="Upload Profile Photo"
             note="JPG or PNG, max 5MB"
             onChange={(file) => handleChange("profilePhoto", file)}
+            value={formData.profilePhoto}
           />
           <div className="flex items-center gap-3 rounded-2xl p-2 dark:bg-navy/50">
             <InfoBox text="Ensure your face is clearly visible, centered, and well-lit. No sunglasses or hats." />
@@ -101,6 +102,7 @@ const [errorMessage, setErrorMessage] = useState("");
             description="Click to upload driver's license"
             note="Clear photo of the front of your license"
             onChange={(file) => handleChange("driverLicense", file)}
+            value={formData.driverLicense}
           />
           <div className="w-full md:w-1/2">
             <CustomDatePicker
@@ -128,6 +130,10 @@ const [errorMessage, setErrorMessage] = useState("");
               handleChange("national_id_back", file);
             }
           }}
+          value={{
+    front: formData.national_id_front,
+    back: formData.national_id_back,
+  }}
         />
 
         {/* 4. Vehicle Registration + Date Directly Underneath */}
@@ -138,6 +144,7 @@ const [errorMessage, setErrorMessage] = useState("");
             description="Click to upload vehicle registration"
             note="Clear photo of the registration card"
             onChange={(file) => handleChange("vehicleRegistration", file)}
+            value={formData.vehicleRegistration}
           />
           <div className="w-full md:w-1/2">
             <CustomDatePicker
@@ -159,6 +166,7 @@ const [errorMessage, setErrorMessage] = useState("");
             onChange={(file) =>
               handleChange("vehicleInsurance", file)
             }
+            value={formData.vehicleInsurance}
           />
 
           <div className="w-full md:w-1/2">
@@ -180,6 +188,7 @@ const [errorMessage, setErrorMessage] = useState("");
             description="Click to upload vehicle permit"
             note="Clear photo of the vehicle permit"
             onChange={(file) => handleChange("vehiclePermit", file)}
+            value={formData.vehiclePermit}
           />
           <div className="w-full md:w-1/2">
             <CustomDatePicker
@@ -201,6 +210,7 @@ const [errorMessage, setErrorMessage] = useState("");
             description="Click to upload vehicle inspection document"
             note="Current inspection certificate"
             onChange={(file) => handleChange("vehicleInspection", file)}
+            value={formData.vehicleInspection}
           />
           <div className="w-full md:w-1/2">
             <CustomDatePicker
@@ -222,16 +232,24 @@ const [errorMessage, setErrorMessage] = useState("");
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <UploadCard title="Front View" icon={Car} note="Front side" onChange={(file) =>
     handleChange("vehicleFront", file)
-  } />
+  } 
+  value={formData.vehicleFront}
+  />
             <UploadCard title="Back View" icon={Car} note="Back side" onChange={(file) =>
     handleChange("vehicleBack", file)
-  } />
+  }
+  value={formData.vehicleBack}
+   />
             <UploadCard title="Side View" icon={Car} note="Side view" onChange={(file) =>
     handleChange("vehicleSide", file)
-  } />
+  } 
+  value={formData.vehicleSide}
+  />
             <UploadCard title="Interior View" icon={Car} note="Inside view" onChange={(file) =>
     handleChange("vehicleInterior", file)
-  } />
+  } 
+  value={formData.vehicleInterior}
+  />
           </div>
         </div>
       </div>

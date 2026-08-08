@@ -203,3 +203,11 @@ export const saveStepThree = async (applicationId, formData) => {
 )
   return response.data;
 }
+
+export const getStepFourReview = async (applicationId) => {
+  const response = await api.get(
+    `/drivers/applications/${applicationId}/review/`,
+  );
+console.log("STEP 4 API RESPONSE:", response.data);
+  return response.data;
+};
