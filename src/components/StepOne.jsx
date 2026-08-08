@@ -118,6 +118,7 @@ export default function StepOne({
                 dob: date,
               })
             }
+            maxDate={new Date()}
           />
 
           <InputField

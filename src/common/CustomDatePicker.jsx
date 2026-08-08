@@ -2,9 +2,11 @@
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
-export default function CustomDatePicker({ label, selectedDate, onChange }) {
+export default function CustomDatePicker({ label, selectedDate, onChange , maxDate , minDate }) {
+  const currentYear = new Date().getFullYear();
+
   const years = Array.from(
-    { length: new Date().getFullYear() - 1950 + 1 },
+    { length: currentYear + 10 - 1950 + 1 },
     (_, i) => 1950 + i
   );
 
@@ -26,7 +28,8 @@ export default function CustomDatePicker({ label, selectedDate, onChange }) {
         onChange={onChange}
         dateFormat="yyyy/MM/dd"
         placeholderText="YYYY/MM/DD"
-        maxDate={new Date()}
+        minDate={minDate}
+        maxDate={maxDate}
         className="w-full rounded-xl border border-lilac bg-cream p-3 text-navy shadow-sm outline-none transition-all focus:border-blue focus:ring-2 focus:ring-blue/20 dark:bg-navy dark:text-cream"
         renderCustomHeader={({
           date,

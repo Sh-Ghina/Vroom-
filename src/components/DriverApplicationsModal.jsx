@@ -29,6 +29,30 @@ const [stepTwoData, setStepTwoData] = useState({
   driver_notes: "",
 });
 
+const [stepThreeData, setStepThreeData] = useState({
+  licenseExpiry: null,
+  registrationExpiry: null,
+  insuranceExpiry: null,
+  permitExpiry: null,
+  inspectionExpiry: null,
+
+  profilePhoto: null,
+  driverLicense: null,
+
+  nationalIdFront: null,
+  nationalIdBack: null,
+
+  vehicleRegistration: null,
+  vehicleInsurance: null,
+  vehiclePermit: null,
+  vehicleInspection: null,
+
+  vehicleFront: null,
+  vehicleBack: null,
+  vehicleSide: null,
+  vehicleInterior: null,
+});
+
   if (!open) return null;
 
   return (
@@ -55,15 +79,13 @@ const [stepTwoData, setStepTwoData] = useState({
           />
         )}
 
-        {step === 3 && (
-          <StepThree
-            back={() => setStep(2)}
-            finish={() => {
-              onClose();
-              setStep(1);
-            }}
-          />
-        )}
+        <StepThree
+          back={() => setStep(2)}
+          finish={() => setStep(4)}
+          applicationId={applicationId}
+          formData={stepThreeData}
+          setFormData={setStepThreeData}
+        />
       </div>
     </div>
   );

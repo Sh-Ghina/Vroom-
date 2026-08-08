@@ -67,3 +67,139 @@ export const saveStepTwo = async (applicationId, formData) => {
 
   return response.data;
 };
+
+export const saveStepThree = async (applicationId, formData) => {
+  const data = new FormData();
+
+  // Profile Photo
+  if (formData.profilePhoto) {
+    data.append("profile_photo", formData.profilePhoto);
+  }
+
+  // Driver License
+  if (formData.driverLicense) {
+    data.append("license_file", formData.driverLicense);
+  }
+
+  if (formData.licenseExpiry) {
+    data.append(
+      "license_file_expires_at",
+      formatDate(formData.licenseExpiry)
+    );
+  }
+
+  // National ID
+  if (formData.national_id_front) {
+    data.append(
+      "national_id_front",
+      formData.national_id_front
+    );
+  }
+
+  if (formData.national_id_back) {
+    data.append(
+      "national_id_back",
+      formData.national_id_back
+    );
+  }
+
+  // Vehicle Registration
+  if (formData.vehicleRegistration) {
+    data.append(
+      "vehicle_registration",
+      formData.vehicleRegistration
+    );
+  }
+
+  if (formData.registrationExpiry) {
+    data.append(
+      "vehicle_registration_expires_at",
+      formatDate(formData.registrationExpiry)
+    );
+  }
+
+  // Vehicle Insurance
+  if (formData.vehicleInsurance) {
+    data.append(
+      "vehicle_insurance",
+      formData.vehicleInsurance
+    );
+  }
+
+  if (formData.insuranceExpiry) {
+    data.append(
+      "vehicle_insurance_expires_at",
+      formatDate(formData.insuranceExpiry)
+    );
+  }
+
+  // Vehicle Permit
+  if (formData.vehiclePermit) {
+    data.append(
+      "vehicle_permit",
+      formData.vehiclePermit
+    );
+  }
+
+  if (formData.permitExpiry) {
+    data.append(
+      "vehicle_permit_expires_at",
+      formatDate(formData.permitExpiry)
+    );
+  }
+
+  // Vehicle Inspection
+  if (formData.vehicleInspection) {
+    data.append(
+      "vehicle_inspection",
+      formData.vehicleInspection
+    );
+  }
+
+  if (formData.inspectionExpiry) {
+    data.append(
+      "vehicle_inspection_expires_at",
+      formatDate(formData.inspectionExpiry)
+    );
+  }
+
+  // Vehicle Images
+  if (formData.vehicleFront) {
+    data.append(
+      "vehicle_image_front",
+      formData.vehicleFront
+    );
+  }
+
+  if (formData.vehicleBack) {
+    data.append(
+      "vehicle_image_back",
+      formData.vehicleBack
+    );
+  }
+
+  if (formData.vehicleSide) {
+    data.append(
+      "vehicle_image_side",
+      formData.vehicleSide
+    );
+  }
+
+  if (formData.vehicleInterior) {
+    data.append(
+      "vehicle_image_interior",
+      formData.vehicleInterior
+    );
+  }
+
+  const response = await api.post(
+    `/drivers/applications/${applicationId}/documents/`,
+    data,
+    {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  }
+)
+  return response.data;
+}
