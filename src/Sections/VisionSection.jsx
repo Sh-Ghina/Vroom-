@@ -3,7 +3,7 @@ import { visionData } from "../Data/data";
 
 const VisionSection = () => {
   return (
-    <section className="bg-slate-50 py-24">
+    <section id="about" className=" bg-cream  dark:bg-navy py-37 ">
       <div className="mx-auto max-w-7xl px-6">
 
         {/* Heading */}
@@ -13,7 +13,7 @@ const VisionSection = () => {
             THE VISION
           </p>
 
-          <h2 className="mt-3 text-4xl font-bold text-slate-900">
+          <h2 className="mt-3 text-4xl font-bold text-blue dark:text-cream">
             Innovative Urban Mobility
           </h2>
 

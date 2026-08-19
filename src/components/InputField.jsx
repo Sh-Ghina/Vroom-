@@ -10,11 +10,11 @@ export default function InputField({
 }) {
   return (
     <div className={className}>
-      <label className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-dark">
+      <label className="mb-2 block text-[13px] font-semibold uppercase tracking-[2px] text-dark dark:text-cream">
         {label}
       </label>
 
-      <div className="flex h-14 items-center rounded-2xl border border-lilac bg-cream px-4 transition focus-within:border-blue">
+      <div className="flex h-14 items-center rounded-2xl border border-lilac bg-cream dark:bg-navy/80 px-4 transition focus-within:border-blue">
         {Icon && (
           <Icon
             size={18}

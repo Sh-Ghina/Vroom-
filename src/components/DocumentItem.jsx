@@ -1,4 +1,4 @@
-import { FileText, CheckCircle2, XCircle, X } from "lucide-react";
+import { FileText, CheckCircle2, XCircle } from "lucide-react";
 
 
 export function DocumentItem({ title, document, uploaded, onClick }) {
@@ -35,7 +35,7 @@ export function DocumentItem({ title, document, uploaded, onClick }) {
 export function InfoItem({ label, value }) {
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+      <p className="text-xs font-semibold uppercase tracking-wider text-dark dark:text-navy">
         {label}
       </p>
 

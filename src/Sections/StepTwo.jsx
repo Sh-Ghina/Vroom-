@@ -2,7 +2,6 @@ import ProgressBar from "../components/ProgressBar";
 import InputField from "../components/InputField";
 import SelectField from "../components/SelectField";
 import TextAreaField from "../components/TextAreaField";
-import Button from "../components/Button";
 import { useState, useRef, useEffect } from "react";
 import {
   getVehicleBrands,
@@ -110,29 +109,33 @@ export default function StepTwo({
   };
 
   return (
-    <div className="flex h-[90vh] flex-col p-10">
+    <div className="flex h-[90vh] flex-col p-5 sm:p-8 md:p-10 bg-cream dark:bg-blue">
+      {/* Header */}
       <div className="shrink-0">
-        <p className="text-xs font-semibold uppercase tracking-[3px] text-blue">
+        <p className="text-xs font-semibold uppercase tracking-[3px] text-blue dark:text-cream">
           Driver Onboarding
         </p>
 
-        <h2 className="mt-1 text-[34px] font-bold text-navy">
+        <h2 className="mt-1 text-2xl sm:text-3xl md:text-[34px] font-bold text-navy dark:text-cream">
           Vehicle Information
         </h2>
 
         <ProgressBar step={2} />
       </div>
 
+      {/* Main Content */}
       <div
         ref={contentRef}
-        className="relative mt-6 flex-1 overflow-y-auto pr-2 transition-all no-scrollbar"
+        className="relative mt-4 flex-1 overflow-y-auto pr-2 transition-all no-scrollbar"
       >
         {errorMessage && (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-600">
+          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-600 dark:bg-red-900/20 dark:text-red-400">
             {errorMessage}
           </div>
         )}
-        <div className="mt-2 grid grid-cols-2 gap-7">
+
+        {/* Inputs Grid Responsive */}
+        <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-7">
           {/* Car Brand */}
           <div>
             <SelectField
@@ -144,7 +147,7 @@ export default function StepTwo({
             />
           </div>
 
-          {/* Custom Brand Name (يظهر إن لم يجد الماركة) */}
+          {/* Custom Brand Name */}
           <div>
             <InputField
               label="Custom Brand Name (Optional)"
@@ -211,7 +214,7 @@ export default function StepTwo({
             />
           </div>
 
-          {/* Custom Color Name (يظهر فقط عند اختيار OTHERS) */}
+          {/* Custom Color Name */}
           {formData.color === "OTHERS" && (
             <div>
               <InputField
@@ -250,7 +253,7 @@ export default function StepTwo({
         </div>
 
         {/* Driver Notes */}
-        <div className="mt-8">
+        <div className="mt-6 sm:mt-8">
           <TextAreaField
             label="Driver Notes"
             placeholder="Any additional information..."
@@ -260,65 +263,78 @@ export default function StepTwo({
         </div>
       </div>
 
-      {/* Navigation Buttons */}
-      <div className="mt-4 flex justify-between">
-        <Button
+      {/* Footer */}
+      <div className="mt-4 pt-3 border-t border-lilac/30 dark:border-navy/40 flex items-center justify-between gap-2 shrink-0">
+        
+        {/* Back Button (Text Only) */}
+        <button
           onClick={back}
-          className="bg-cream text-navy hover:bg-cream dark:bg-transparent dark:text-cream dark:hover:bg-lilac/80"
+          type="button"
+          disabled={loading}
+          className="text-sm sm:text-base font-semibold text-navy dark:text-cream hover:opacity-75 transition-opacity px-2 py-1"
         >
           ← Back
-        </Button>
+        </button>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={() => scroll("up")}
-            className="rounded-full bg-lilac/60 p-2 text-navy shadow-sm transition-all active:scale-90 hover:bg-lilac"
-            title="Scroll Up"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+        {/* Controls & Next Step Button Group */}
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          
+          {/* Scroll Buttons */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => scroll("up")}
+              className="flex w-8 h-8 sm:w-9 sm:h-9 items-center justify-center rounded-full bg-lilac/60 hover:bg-lilac text-navy transition-all shadow-sm active:scale-90"
+              title="Scroll Up"
             >
-              <path d="m18 15-6-6-6 6" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            onClick={() => scroll("down")}
-            className="animate-bounce rounded-full bg-lilac/60 p-2 text-navy shadow-sm transition-all active:scale-90 hover:bg-lilac"
-            title="Scroll Down"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m18 15-6-6-6 6" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scroll("down")}
+              className="flex w-8 h-8 sm:w-9 sm:h-9 items-center justify-center rounded-full bg-lilac/60 hover:bg-lilac text-navy transition-all shadow-sm animate-bounce active:scale-90"
+              title="Scroll Down"
             >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Next Step Button (Text Only) */}
+          <button
+            onClick={handleSubmit}
+            disabled={loading}
+            type="button"
+            className="text-sm sm:text-base font-semibold text-navy dark:text-cream hover:opacity-75 transition-opacity disabled:opacity-50 px-2 py-1"
+          >
+            {loading ? "Saving..." : "Next Step →"}
           </button>
+
         </div>
-
-        <Button
-          onClick={handleSubmit}
-          disabled={loading}
-          className="bg-navy px-8 py-3"
-        >
-          {loading ? "Saving..." : "Next Step →"}
-        </Button>
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ import {
   cancelDriverApplication,
 } from "../Service/driverService";
 import { getBackendError } from "../helper/errorHandler";
-import { DocumentItem , InfoItem } from "../components/DocumentItem";
+import { DocumentItem, InfoItem } from "../components/DocumentItem";
 
 const BASE_URL = "http://localhost:8000";
 
@@ -17,57 +17,55 @@ export default function StepFour({ applicationId, back, finish }) {
   const [errorMessage, setErrorMessage] = useState("");
   const [selectedImage, setSelectedImage] = useState(null);
   const [submitting, setSubmitting] = useState(false);
-const [cancelling, setCancelling] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
 
-const handleSubmit = async () => {
-  if (!applicationId) {
-    setErrorMessage("Application ID is missing.");
-    return;
-  }
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
 
-  try {
-    setSubmitting(true);
-    setErrorMessage("");
+  const handleSubmit = async () => {
+    if (!applicationId) {
+      setErrorMessage("Application ID is missing.");
+      return;
+    }
 
-    const response = await confirmDriverApplication(applicationId);
+    try {
+      setSubmitting(true);
+      setErrorMessage("");
 
-    console.log("APPLICATION CONFIRMED:", response);
+      const response = await confirmDriverApplication(applicationId);
+      console.log("APPLICATION CONFIRMED:", response);
 
-    // نجاح الإرسال
-    finish();
+      finish();
+    } catch (err) {
+      console.error("Confirm Application Error:", err);
+      setErrorMessage(getBackendError(err));
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-  } catch (err) {
-    console.error("Confirm Application Error:", err);
+  const handleCancel = async () => {
+    if (!applicationId) {
+      setErrorMessage("Application ID is missing.");
+      return;
+    }
 
-    setErrorMessage(getBackendError(err));
-  } finally {
-    setSubmitting(false);
-  }
-};
-const handleCancel = async () => {
-  if (!applicationId) {
-    setErrorMessage("Application ID is missing.");
-    return;
-  }
+    try {
+      setCancelling(true);
+      setErrorMessage("");
 
-  try {
-    setCancelling(true);
-    setErrorMessage("");
+      const response = await cancelDriverApplication(applicationId);
+      console.log("APPLICATION CANCELLED:", response);
 
-    const response = await cancelDriverApplication(applicationId);
+      finish();
+    } catch (err) {
+      console.error("Cancel Application Error:", err);
+      setErrorMessage(getBackendError(err));
+    } finally {
+      setCancelling(false);
+      setShowCancelConfirm(false);
+    }
+  };
 
-    console.log("APPLICATION CANCELLED:", response);
-
-    finish();
-
-  } catch (err) {
-    console.error("Cancel Application Error:", err);
-
-    setErrorMessage(getBackendError(err));
-  } finally {
-    setCancelling(false);
-  }
-};
   useEffect(() => {
     const fetchReview = async () => {
       try {
@@ -75,11 +73,9 @@ const handleCancel = async () => {
         setErrorMessage("");
 
         const response = await getStepFourReview(applicationId);
-
         console.log("STEP 4 DATA:", response?.data);
 
         const data = response?.data?.data ?? response?.data ?? response;
-
         console.log("FINAL REVIEW DATA:", data);
 
         setReviewData(data);
@@ -98,22 +94,14 @@ const handleCancel = async () => {
 
   const getFileUrl = (file) => {
     if (!file) return null;
-
-    if (file.startsWith("http")) {
-      return file;
-    }
-
+    if (file.startsWith("http")) return file;
     return `${BASE_URL}${file}`;
-  };
-
-  const hasDocument = (documents, type) => {
-    return documents?.some((document) => document.document_type === type);
   };
 
   if (loading) {
     return (
       <div className="flex h-[90vh] items-center justify-center">
-        <p className="text-navy">Loading application...</p>
+        <p className="text-navy dark:text-cream">Loading application...</p>
       </div>
     );
   }
@@ -128,9 +116,7 @@ const handleCancel = async () => {
     );
   }
 
-  if (!reviewData) {
-    return null;
-  }
+  if (!reviewData) return null;
 
   const driverDocuments = reviewData.driver_documents || [];
   const vehicleDocuments = reviewData.vehicle_documents || [];
@@ -149,10 +135,18 @@ const handleCancel = async () => {
     allDocuments.find((document) => document.document_type === type);
 
   return (
-    <div className="flex h-[90vh] flex-col overflow-hidden p-8">
-      {/* Header */}
-      <div className="shrink-0">
-        <p className="text-xs font-semibold uppercase tracking-[3px] text-blue">
+    <div className="relative flex h-[90vh] flex-col overflow-hidden p-8 dark:bg-blue">
+      <button
+        type="button"
+        onClick={() => setShowCancelConfirm(true)}
+        disabled={submitting || cancelling}
+        className="absolute top-6 right-6 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-lilac/30 text-navy transition hover:bg-red-500 hover:text-white dark:bg-navy dark:text-cream dark:hover:bg-red-500"
+      >
+        <X size={20} />
+      </button>
+
+      <div className="shrink-0 pr-10">
+        <p className="text-xs font-semibold uppercase tracking-[3px] text-blue dark:text-cream">
           Driver Onboarding
         </p>
 
@@ -161,13 +155,11 @@ const handleCancel = async () => {
         </h2>
       </div>
 
-      {/* Content */}
       <div className="mt-6 flex-1 overflow-y-auto pr-2 no-scrollbar">
         {/* ================= PERSONAL ================= */}
         <section className="mb-8">
           <div className="mb-3 flex items-center gap-2">
-            <User size={22} className="text-blue" />
-
+            <User size={22} className="text-blue dark:text-cream" />
             <h3 className="text-xl font-semibold text-navy dark:text-cream">
               Personal Information
             </h3>
@@ -176,15 +168,10 @@ const handleCancel = async () => {
           <div className="grid grid-cols-2 gap-6 rounded-2xl bg-lilac/30 p-5 md:grid-cols-4">
             <InfoItem
               label="Full Name"
-              value={`${reviewData.first_name || ""} ${
-                reviewData.last_name || ""
-              }`}
+              value={`${reviewData.first_name || ""} ${reviewData.last_name || ""}`}
             />
-
             <InfoItem label="Birthdate" value={reviewData.birthdate} />
-
             <InfoItem label="Phone Number" value={reviewData.phone_number} />
-
             <InfoItem label="National ID" value={reviewData.national_id} />
           </div>
         </section>
@@ -192,8 +179,7 @@ const handleCancel = async () => {
         {/* ================= VEHICLE ================= */}
         <section className="mb-8">
           <div className="mb-3 flex items-center gap-2">
-            <Car size={22} className="text-blue" />
-
+            <Car size={22} className="text-blue dark:text-cream" />
             <h3 className="text-xl font-semibold text-navy dark:text-cream">
               Vehicle Information
             </h3>
@@ -204,16 +190,12 @@ const handleCancel = async () => {
               label="Car Brand"
               value={reviewData.car_brand_name || reviewData.custom_brand_name}
             />
-
             <InfoItem
               label="Car Model"
               value={reviewData.car_model_name || reviewData.custom_model_name}
             />
-
             <InfoItem label="Plate Number" value={reviewData.plate_number} />
-
             <InfoItem label="Year" value={reviewData.manufacture_year} />
-
             <InfoItem
               label="Color"
               value={
@@ -222,14 +204,11 @@ const handleCancel = async () => {
                   : reviewData.color
               }
             />
-
             <InfoItem label="Seats" value={reviewData.seats_num} />
-
             <InfoItem
               label="Distinctive Signs"
               value={reviewData.distinctive_signs}
             />
-
             <InfoItem label="Driver Notes" value={reviewData.driver_notes} />
           </div>
         </section>
@@ -237,8 +216,7 @@ const handleCancel = async () => {
         {/* ================= DOCUMENTS ================= */}
         <section className="mb-8">
           <div className="mb-4 flex items-center gap-2">
-            <FileText size={22} className="text-blue" />
-
+            <FileText size={22} className="text-blue dark:text-cream" />
             <h3 className="text-xl font-semibold text-navy dark:text-cream">
               Uploaded Documents
             </h3>
@@ -253,7 +231,6 @@ const handleCancel = async () => {
                 setSelectedImage(getFileUrl(getDocument("Profile Photo")?.file))
               }
             />
-
             <DocumentItem
               title="Driver's License"
               document={getDocument("License")}
@@ -262,7 +239,6 @@ const handleCancel = async () => {
                 setSelectedImage(getFileUrl(getDocument("License")?.file))
               }
             />
-
             <div className="grid grid-cols-1 gap-3">
               <DocumentItem
                 title="National ID - Front"
@@ -273,7 +249,6 @@ const handleCancel = async () => {
                   )
                 }
               />
-
               <DocumentItem
                 title="National ID - Back"
                 uploaded={documentExists("National ID Back")}
@@ -284,7 +259,6 @@ const handleCancel = async () => {
                 }
               />
             </div>
-
             <DocumentItem
               title="Vehicle Registration"
               uploaded={documentExists("Vehicle Registration / Istimara")}
@@ -296,7 +270,6 @@ const handleCancel = async () => {
                 )
               }
             />
-
             <DocumentItem
               title="Vehicle Insurance"
               uploaded={documentExists("Commercial Insurance Policy")}
@@ -337,7 +310,6 @@ const handleCancel = async () => {
                 )
               }
             />
-
             <DocumentItem
               title="Vehicle - Back"
               uploaded={documentExists("Rear External Angle")}
@@ -347,7 +319,6 @@ const handleCancel = async () => {
                 )
               }
             />
-
             <DocumentItem
               title="Vehicle - Side"
               uploaded={documentExists("Side External Profile")}
@@ -357,7 +328,6 @@ const handleCancel = async () => {
                 )
               }
             />
-
             <DocumentItem
               title="Vehicle - Interior"
               uploaded={documentExists("Internal Passenger Cab View")}
@@ -367,67 +337,94 @@ const handleCancel = async () => {
                 )
               }
             />
-            {selectedImage && (
-              <div
-                className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-6"
-                onClick={() => setSelectedImage(null)}
-              >
-                <div
-                  className="relative max-h-[90vh] max-w-[90vw] rounded-2xl bg-cream p-3 shadow-2xl dark:bg-navy"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedImage(null)}
-                    className="absolute -right-3 -top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-navy text-white shadow-lg transition hover:scale-105 dark:bg-cream dark:text-navy"
-                  >
-                    <X size={20} />
-                  </button>
-
-                  <img
-                    src={selectedImage}
-                    alt="Uploaded document"
-                    className="max-h-[85vh] max-w-[85vw] rounded-xl object-contain"
-                  />
-                </div>
-              </div>
-            )}
           </div>
         </section>
 
-        {/* Confirmation */}
-        <div className="mb-4 rounded-xl border border-lilac bg-lilac/20 p-4 text-sm text-navy">
+        {selectedImage && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-6"
+            onClick={() => setSelectedImage(null)}
+          >
+            <div
+              className="relative max-h-[90vh] max-w-[90vw] rounded-2xl bg-cream p-3 shadow-2xl dark:bg-navy"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedImage(null)}
+                className="absolute -right-3 -top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-navy text-white shadow-lg transition hover:scale-105 dark:bg-cream dark:text-navy"
+              >
+                <X size={20} />
+              </button>
+
+              <img
+                src={selectedImage}
+                alt="Uploaded document"
+                className="max-h-[85vh] max-w-[85vw] rounded-xl object-contain"
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="mb-4 rounded-xl border border-lilac bg-lilac/20 p-4 text-sm text-navy dark:text-cream">
           By submitting your application, you confirm that all provided
           information is accurate. Our fleet management team will review your
           documents within 24–48 hours.
         </div>
       </div>
 
-      {/* Footer */}
       <div className="flex shrink-0 items-center justify-between border-t border-lilac/30 pt-4">
         <Button
-      onClick={back}
-      disabled={submitting || cancelling}
-      className="bg-cream px-6 py-2.5 text-navy"
-    >
-      ← Back
-    </Button>
-        <Button
-          onClick={handleCancel}
-           disabled={submitting || cancelling}
+          onClick={back}
+          disabled={submitting || cancelling}
           className="bg-cream text-navy py-2.5 px-6 dark:bg-transparent dark:text-cream hover:bg-cream dark:hover:bg-lilac/80"
         >
-      {cancelling ? "Cancelling..." : "Cancel Application"}
+          ← Back
         </Button>
 
-        <Button onClick={handleSubmit} disabled={submitting || cancelling} className="bg-navy px-8 py-2.5">
-    {submitting ? "Submitting..." : "Submit Application ✓"}
+        <Button
+          onClick={handleSubmit}
+          disabled={submitting || cancelling}
+          className="bg-navy px-8 py-2.5 text-cream hover:bg-blue"
+        >
+          {submitting ? "Submitting..." : "Submit Application ✓"}
         </Button>
       </div>
+
+      {showCancelConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 ">
+          <div className="w-full max-w-md rounded-2xl bg-[#FAFAFF] p-6 shadow-2xl transition-all dark:bg-[#1E2749] border border-lilac/30 dark:border-blue">
+            <h3 className="text-xl font-bold text-blue dark:text-[#FAFAFF]">
+              Cancel Application?
+            </h3>
+
+            <p className="mt-2 text-sm text-slate-600 dark:text-lilac/80">
+              Are you sure you want to cancel this application? All entered
+              details will be lost and cannot be undone.
+            </p>
+
+            <div className="mt-6 flex items-center justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setShowCancelConfirm(false)}
+                disabled={cancelling}
+                className="rounded-xl px-4 py-2.5 text-sm font-medium text-dark transition hover:bg-lilac/20 dark:text-[#FAFAFF] dark:hover:bg-blue/40"
+              >
+                Go Back
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCancel}
+                disabled={cancelling}
+                className="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-red-700 active:scale-95 disabled:opacity-50"
+              >
+                {cancelling ? "Cancelling..." : "Yes, Cancel"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
-
-
-
-

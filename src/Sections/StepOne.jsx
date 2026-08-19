@@ -15,7 +15,6 @@ export default function StepOne({
   formData,
   setFormData,
 }) {
-  // 2. حالات التحميل والخطأ
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -28,7 +27,6 @@ export default function StepOne({
     }
   };
 
-  // 3. دالة إرسال النموذج بعد فصل كود الـ API
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -55,21 +53,21 @@ export default function StepOne({
   };
 
   return (
-    <div className="flex h-[90vh] flex-col p-10">
+    <div className="flex h-[90vh] flex-col p-5 sm:p-8 md:p-10 bg-cream dark:bg-blue">
       {/* Header */}
       <div className="shrink-0">
-        <p className="text-xs font-semibold uppercase tracking-[3px] text-blue">
+        <p className="text-xs font-semibold uppercase tracking-[3px] text-blue dark:text-cream">
           Driver Onboarding
         </p>
 
-        <h2 className="mt-1 text-[34px] font-bold text-navy dark:text-cream">
+        <h2 className="mt-1 text-2xl sm:text-3xl md:text-[34px] font-bold text-navy dark:text-cream">
           Identity Verification
         </h2>
 
         <ProgressBar step={1} />
       </div>
 
-      {/* المحتوى الرئيسي */}
+      {/* Form Content */}
       <form
         ref={contentRef}
         className="mt-4 flex-1 overflow-y-auto no-scrollbar pr-2"
@@ -83,7 +81,7 @@ export default function StepOne({
           </div>
         )}
 
-        <div className="mt-8 grid grid-cols-2 gap-6">
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           <InputField
             label="First Name"
             placeholder="Enter first name"
@@ -135,7 +133,7 @@ export default function StepOne({
           />
         </div>
 
-        <div className="mt-6">
+        <div className="mt-4 sm:mt-6">
           <InputField
             label="National ID"
             placeholder="ID-00000000"
@@ -152,65 +150,75 @@ export default function StepOne({
       </form>
 
       {/* Footer */}
-      <div className="mt-4 flex justify-between shrink-0">
-        <Button
+      {/* Footer */}
+      <div className="mt-4 pt-3 border-t border-lilac/30 dark:border-navy/40 flex items-center justify-between gap-2 shrink-0">
+        {/* Cancel Button (Text Only) */}
+        <button
           onClick={cancel}
           type="button"
-          className="bg-cream text-navy dark:bg-transparent dark:text-cream hover:bg-cream dark:hover:bg-lilac/80"
+          disabled={loading}
+          className="text-sm sm:text-base font-semibold text-navy dark:text-cream hover:opacity-75 transition-opacity px-2 py-1"
         >
           Cancel
-        </Button>
+        </button>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => scroll("up")}
-            className="flex w-9 h-9 items-center justify-center rounded-full bg-lilac/60 hover:bg-lilac text-navy transition-all shadow-sm active:scale-90"
-            title="Scroll Up"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+        {/* Controls & Next Step Button Group */}
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          {/* Scroll Buttons */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => scroll("up")}
+              className="flex w-8 h-8 sm:w-9 sm:h-9 items-center justify-center rounded-full bg-lilac/60 hover:bg-lilac text-navy transition-all shadow-sm active:scale-90"
+              title="Scroll Up"
             >
-              <path d="m18 15-6-6-6 6" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            onClick={() => scroll("down")}
-            className="flex w-9 h-9 items-center justify-center rounded-full bg-lilac/60 hover:bg-lilac text-navy transition-all shadow-sm animate-bounce active:scale-90"
-            title="Scroll Down"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m18 15-6-6-6 6" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scroll("down")}
+              className="flex w-8 h-8 sm:w-9 sm:h-9 items-center justify-center rounded-full bg-lilac/60 hover:bg-lilac text-navy transition-all shadow-sm animate-bounce active:scale-90"
+              title="Scroll Down"
             >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Next Step Button (Text Only) */}
+          <button
+            onClick={handleSubmit}
+            disabled={loading}
+            type="submit"
+            className="text-sm sm:text-base font-semibold text-navy dark:text-cream hover:opacity-75 transition-opacity disabled:opacity-50 px-2 py-1"
+          >
+            {loading ? "Saving..." : "Next Step →"}
           </button>
         </div>
-
-        <Button
-          onClick={handleSubmit}
-          disabled={loading}
-          className="bg-navy px-8 py-3 text-white hover:bg-navy/90 disabled:opacity-50"
-        >
-          {loading ? "Saving..." : "Next Step →"}
-        </Button>
       </div>
     </div>
   );
